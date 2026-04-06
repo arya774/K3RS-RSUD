@@ -7,10 +7,11 @@ use App\Http\Controllers\LaporanController;
 // ================================
 // HALAMAN UTAMA → WIZARD
 // ================================
-Route::get('/', [InspeksiController::class, 'wizard'])->name('inspeksi.wizard');
+Route::get('/', [InspeksiController::class, 'wizard'])
+    ->name('home');
 
 // ================================
-// DASHBOARD INSPEKSI (Mobile & Web)
+// DASHBOARD INSPEKSI
 // ================================
 Route::get('/inspeksi/dashboard', [InspeksiController::class, 'dashboard'])
     ->name('inspeksi.dashboard');
@@ -20,11 +21,11 @@ Route::get('/inspeksi/dashboard', [InspeksiController::class, 'dashboard'])
 // ================================
 Route::prefix('inspeksi')->group(function () {
 
-    // WIZARD
+    // ✅ WIZARD (SATU SAJA YANG PAKAI NAME)
     Route::get('/wizard', [InspeksiController::class, 'wizard'])
         ->name('inspeksi.wizard');
 
-    // MASTER DATA (kategori, uraian, suburaian)
+    // MASTER DATA
     Route::post('/master/{type}', [InspeksiController::class, 'storeMasterData'])
         ->where('type', 'kategori|uraian|suburaian')
         ->name('master.store');
@@ -33,7 +34,7 @@ Route::prefix('inspeksi')->group(function () {
     Route::post('/store-inspeksi', [InspeksiController::class, 'storeInspeksi'])
         ->name('inspeksi.store');
 
-    // HASIL INSPEKSI
+    // HASIL
     Route::get('/hasil/{id}', [InspeksiController::class, 'hasil'])
         ->name('inspeksi.hasil');
 
@@ -43,6 +44,7 @@ Route::prefix('inspeksi')->group(function () {
 });
 
 // ================================
-// LAPORAN INSPEKSI
+// LAPORAN
 // ================================
-Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+Route::get('/laporan', [LaporanController::class, 'index'])
+    ->name('laporan.index');
