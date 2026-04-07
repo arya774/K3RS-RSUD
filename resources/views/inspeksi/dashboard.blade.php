@@ -18,16 +18,20 @@
 
         .sidebar h5 { color: #ffc107; }
 
-        .sidebar a {
+        .sidebar a, .sidebar button {
             color: white;
             text-decoration: none;
             display: block;
             padding: 8px;
             border-radius: 5px;
             transition: 0.2s;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
         }
 
-        .sidebar a:hover { background: #495057; }
+        .sidebar a:hover, .sidebar button:hover { background: #495057; }
 
         .sidebar a.active {
             background: #ffc107;
@@ -81,6 +85,17 @@
     @empty
         <p class="text-light">Tidak ada kategori</p>
     @endforelse
+
+    <hr>
+
+    <!-- 🔥 LOGOUT BUTTON -->
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit">
+            🚪 Logout
+        </button>
+    </form>
+
 </div>
 
 <!-- ================= CONTENT ================= -->
@@ -211,7 +226,6 @@ $(document).ready(function(){
         $('.sidebar a').removeClass('active');
     }
 
-    // DASHBOARD
     $('.menu-dashboard').click(function(e){
         e.preventDefault();
 
@@ -223,7 +237,6 @@ $(document).ready(function(){
         $('.kategori-box').hide();
     });
 
-    // KATEGORI
     $('.menu-kategori').click(function(e){
         e.preventDefault();
 
@@ -239,7 +252,6 @@ $(document).ready(function(){
         $('#kategori-' + id).fadeIn(200);
     });
 
-    // DEFAULT
     $('.menu-dashboard').trigger('click');
 
 });
